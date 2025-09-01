@@ -8,7 +8,13 @@ public enum ScanResultBuilder {
         let removableDeclarations = graph.unusedDeclarations
             .subtracting(assignOnlyProperties)
             .union(graph.unusedModuleImports)
-        let redundantProtocols = graph.redundantProtocols.filter { !removableDeclarations.contains($0.0) }
+
+        // Skip redundant protocols if the ignore option is enabled
+        var redundantProtocols = graph.redundantProtocols.filter { !removableDeclarations.contains($0.0) }
+        if configuration.ignoreRedundantExistentialWarnings {
+            redundantProtocols = [:]
+        }
+
         let redundantPublicAccessibility = graph.redundantPublicAccessibility.filter { !removableDeclarations.contains($0.0) }
 
         let annotatedRemovableDeclarations: [ScanResult] = removableDeclarations.flatMap { removableDeclaration in
@@ -68,7 +74,7 @@ public enum ScanResultBuilder {
             annotatedRedundantPublicAccessibility +
             annotatedSuperfluousIgnoreCommands
 
-        return allAnnotatedDeclarations
+        let filteredResults = allAnnotatedDeclarations
             .filter { result in
                 guard !result.declaration.isImplicit,
                       !result.declaration.kind.isAccessorKind,
@@ -85,6 +91,18 @@ public enum ScanResultBuilder {
 
                 return !graph.retainedDeclarations.contains(result.declaration)
             }
+
+        // Filter out redundant conformance warnings if the ignore option is enabled
+        if configuration.ignoreRedundantConformanceWarnings {
+            return filteredResults.filter { result in
+                if case .redundantProtocol = result.annotation {
+                    return false
+                }
+                return true
+            }
+        }
+
+        return filteredResults
     }
 
     /// Checks if a declaration has references from code that is not part of the command ignored set.

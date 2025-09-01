@@ -107,6 +107,12 @@ public final class Configuration {
     @Setting(key: "disable_update_check", defaultValue: false)
     public var disableUpdateCheck: Bool
 
+    @Setting(key: "ignore_redundant_existential_warnings", defaultValue: false)
+    public var ignoreRedundantExistentialWarnings: Bool
+
+    @Setting(key: "ignore_redundant_conformance_warnings", defaultValue: false)
+    public var ignoreRedundantConformanceWarnings: Bool
+
     @Setting(key: "strict", defaultValue: false)
     public var strict: Bool
 
@@ -221,7 +227,7 @@ public final class Configuration {
         $retainObjcAnnotated, $retainUnusedProtocolFuncParams, $retainSwiftUIPreviews, $disableRedundantPublicAnalysis,
         $disableUnusedImportAnalysis, $superfluousIgnoreComments, $retainUnusedImportedModules,
         $externalEncodableProtocols, $externalCodableProtocols, $externalTestCaseClasses, $verbose, $quiet, $color,
-        $disableUpdateCheck, $strict, $indexStorePath,
+        $disableUpdateCheck, $ignoreRedundantExistentialWarnings, $ignoreRedundantConformanceWarnings, $strict, $indexStorePath,
         $skipBuild, $skipSchemesValidation, $cleanBuild, $buildArguments, $xcodeListArguments, $relativeResults,
         $jsonPackageManifestPath, $retainCodableProperties, $retainEncodableProperties, $baseline, $writeBaseline,
         $writeResults, $genericProjectConfig, $bazel, $bazelFilter, $bazelIndexStore, $bazelCheckVisibility,
